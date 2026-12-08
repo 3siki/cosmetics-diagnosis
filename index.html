@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>화장품 창업 퀘스트</title>
+<meta name="description" content="10개 스테이지를 깨고 나의 화장품 창업 캐릭터와 준비도 레벨을 확인해 보세요.">
+<meta property="og:title" content="화장품 창업 퀘스트 · 나는 어떤 캐릭터일까?">
+<meta property="og:description" content="10 스테이지 · 내 창업 클래스 · 준비도 레벨 · 스탯 카드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#3B2A4A;--sub:#7C6A86;--cream:#FFF9EF;--paper:#FFFFFF;
+  --pink:#FF8FB1;--pink-d:#E0668C;--pink-l:#FFE1EA;
+  --mint:#7FD8BE;--mint-d:#4FB497;--mint-l:#DDF6EE;
+  --yellow:#FFD45C;--yellow-d:#E6B22E;--yellow-l:#FFF2C7;
+  --sky:#9FD7FF;--sky-d:#6BB8EE;--lav:#C9B6FF;--lav-l:#EEE6FF;
+  --red:#FF6B6B;
+  --bd:3px solid var(--ink);--sh:0 5px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ink);line-height:1.55;word-break:keep-all;min-height:100vh;
+  background:linear-gradient(#BFE6FF 0,#DDF1FF 420px,#FFF4E6 900px) fixed;}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+.g{font-family:'Jua',sans-serif;font-weight:400}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 48px;position:relative}
+
+/* 구름 */
+.clouds{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cloud{position:absolute;background:#fff;border-radius:99px;opacity:.85;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:160%;left:12%;bottom:20%}
+.cloud::after{width:40%;height:130%;right:12%;bottom:25%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+main,header{position:relative;z-index:1}
+
+/* HUD */
+.hud{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:var(--bd);border-radius:99px;padding:4px 12px;font-size:13px;box-shadow:0 3px 0 var(--ink)}
+.chip b{font-family:'Jua';font-weight:400}
+.chip.d{background:var(--yellow)}
+
+/* 패널 · 버튼 */
+.panel{background:var(--cream);border:var(--bd);border-radius:22px;box-shadow:var(--sh);padding:18px}
+.ptitle{display:inline-block;font-family:'Jua';background:var(--ink);color:#fff;border-radius:10px;padding:3px 12px;font-size:14px;transform:translateY(-30px);margin-bottom:-22px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:'Jua';font-size:20px;padding:14px 18px;border:var(--bd);border-radius:18px;background:var(--pink);color:#fff;box-shadow:var(--sh);text-shadow:0 2px 0 rgba(59,42,74,.35);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.mint{background:var(--mint)} .btn.yellow{background:var(--yellow);color:var(--ink);text-shadow:none}
+.btn.white{background:var(--paper);color:var(--ink);text-shadow:none}
+.btn.kakao{background:#FEE500;color:#191600;text-shadow:none}
+.btn.sm{font-size:16px;padding:10px 14px;border-radius:14px}
+.btn:disabled{filter:grayscale(.8) opacity(.55);transform:none;box-shadow:var(--sh);cursor:default}
+
+/* 마스코트(오리지널 말랑이) */
+.mochi{position:relative;width:96px;height:80px;margin:0 auto;animation:bounce 1.6s ease-in-out infinite}
+.mochi .body{position:absolute;inset:0;background:radial-gradient(circle at 35% 30%,#fff 0,#FFF3F6 40%,#FFD6E2 100%);border:var(--bd);border-radius:48% 48% 42% 42%/58% 58% 42% 42%}
+.mochi .e{position:absolute;top:34px;width:9px;height:12px;background:var(--ink);border-radius:50%}
+.mochi .e.l{left:30px}.mochi .e.r{right:30px}
+.mochi .e::after{content:'';position:absolute;top:2px;left:2px;width:3px;height:3px;background:#fff;border-radius:50%}
+.mochi .c{position:absolute;top:47px;width:14px;height:7px;background:#FF9DB8;border-radius:50%;opacity:.8}
+.mochi .c.l{left:16px}.mochi .c.r{right:16px}
+.mochi .m{position:absolute;top:48px;left:50%;width:12px;height:7px;margin-left:-6px;border:3px solid var(--ink);border-top:0;border-radius:0 0 12px 12px}
+.mochi .leaf{position:absolute;top:-14px;left:50%;margin-left:-4px;width:18px;height:14px;background:var(--mint);border:var(--bd);border-radius:0 100% 0 100%}
+.mochi.sm{width:42px;height:35px;animation-duration:1s}
+.mochi.sm .e{top:14px;width:5px;height:6px}.mochi.sm .e.l{left:12px}.mochi.sm .e.r{right:12px}
+.mochi.sm .c,.mochi.sm .m{display:none}
+.mochi.sm .leaf{top:-9px;width:11px;height:9px;border-width:2px}
+.mochi.sm .body{border-width:2.5px}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-10px) scale(.96,1.04)}55%{transform:translateY(-10px) scale(.96,1.04)}90%{transform:translateY(0) scale(1.06,.94)}}
+.shadow{width:70px;height:10px;margin:2px auto 0;background:rgba(59,42,74,.18);border-radius:50%}
+
+/* 타이틀 */
+.title{text-align:center;padding:18px 0 8px}
+.logo{font-family:'Jua';font-size:44px;line-height:1.1;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);letter-spacing:.01em}
+.logo span{color:var(--yellow)}
+.subt{display:inline-block;margin-top:12px;font-family:'Jua';font-size:15px;background:var(--paper);border:var(--bd);border-radius:12px;padding:4px 12px;box-shadow:0 3px 0 var(--ink)}
+.title .desc{font-size:15px;margin:16px auto 18px;max-width:340px}
+.press{margin-top:16px}
+.introk{font-size:13.5px;color:var(--sub);margin-top:10px}
+.introk a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.blink{animation:blink 1.2s steps(2) infinite;font-family:'Jua';font-size:13px;color:var(--sub);margin-top:10px}
+@keyframes blink{50%{opacity:0}}
+
+.sec{margin-top:40px}
+.event{background:linear-gradient(160deg,#FFF2C7,#FFE1EA)}
+.event .when{font-family:'Jua';font-size:24px;line-height:1.2}
+.event .meta{font-size:14px;color:var(--sub);margin-top:2px}
+.npcs{display:grid;gap:8px;margin-top:14px}
+.npc{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;background:var(--paper);border:var(--bd);border-radius:14px;padding:10px}
+.npc{grid-template-columns:58px 1fr!important}
+.npc .av,.mt .av{display:block;width:58px;height:58px;border:var(--bd);border-radius:16px;padding:3px}
+.npc .av svg,.mt .av svg{display:block}
+.npc b{font-family:'Jua';font-weight:400;font-size:15px}
+.npc p{font-size:13.5px;line-height:1.4}
+.event .qa{margin-top:12px;font-size:13.5px;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:8px 12px}
+
+.classes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cls{background:var(--paper);border:var(--bd);border-radius:16px;padding:12px;box-shadow:0 4px 0 var(--ink);text-align:center}
+.cls i{display:block;font-style:normal;font-size:30px}
+.cls b{display:block;font-family:'Jua';font-weight:400;font-size:15px;margin-top:2px}
+.cls span{font-size:12.5px;color:var(--sub)}
+.ranks{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--paper);border:var(--bd);border-radius:14px;padding:8px 12px;font-size:14px}
+.rk b{display:grid;place-items:center;width:36px;height:36px;border:var(--bd);border-radius:10px;font-family:'Jua';font-size:20px}
+.rk small{color:var(--sub)}
+.rk .t{font-family:'Jua';font-size:13px;white-space:nowrap}
+.rk .t.must{color:var(--red)}
+
+/* 스테이지 */
+.map{position:relative;margin-top:8px;padding:30px 4px 6px}
+.path{display:flex;justify-content:space-between;align-items:center;position:relative}
+.path::before{content:'';position:absolute;left:10px;right:10px;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.35}
+.tile{position:relative;z-index:1;width:22px;height:22px;border:var(--bd);border-radius:7px;background:var(--paper);transition:background .3s}
+.tile.done{background:var(--mint)}
+.tile.cur{background:var(--yellow);transform:scale(1.2)}
+.tile.boss{border-radius:50%;background:var(--pink-l)}
+.walker{position:absolute;top:-4px;transition:left .45s cubic-bezier(.5,1.6,.5,1);z-index:2;margin-left:-10px}
+.stage{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.stage .no{font-family:'Jua';font-size:22px}
+.stage .no small{font-size:14px;color:var(--sub)}
+.bubble{position:relative;margin-top:14px;background:var(--paper);border:var(--bd);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--sh)}
+.bubble::after{content:'';position:absolute;left:34px;top:-14px;width:22px;height:22px;background:var(--paper);border-left:var(--bd);border-top:var(--bd);transform:rotate(45deg)}
+.bubble h2{font-family:'Jua';font-weight:400;font-size:22px;line-height:1.35}
+.bubble p{font-size:14px;color:var(--sub);margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{position:relative;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;width:100%;background:var(--paper);border:var(--bd);border-radius:16px;padding:12px 14px;font-size:15.5px;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s,background .15s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt .k{display:grid;place-items:center;width:34px;height:34px;border:var(--bd);border-radius:10px;font-family:'Jua';font-size:17px;background:var(--lav-l)}
+.opt.on{background:var(--mint-l)}
+.opt.on .k{background:var(--mint);color:#fff}
+.pop{position:absolute;right:14px;top:-6px;font-family:'Jua';color:var(--pink-d);font-size:16px;pointer-events:none;animation:pop .7s ease-out forwards;-webkit-text-stroke:0}
+@keyframes pop{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}
+.qnav{display:flex;gap:10px;margin-top:18px}
+.qnav .back{flex:0 0 34%}
+.fade{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+
+/* 결과 */
+.clear{text-align:center;padding:8px 0 0}
+.clear .logo{font-size:38px}
+.card{margin-top:18px;background:var(--paper);border:var(--bd);border-radius:24px;box-shadow:0 6px 0 var(--ink);overflow:hidden}
+.card .head{background:linear-gradient(160deg,var(--lav),var(--pink));padding:18px 18px 14px;border-bottom:var(--bd);text-align:center;color:#fff}
+.card .cls-ic{font-size:44px;filter:drop-shadow(0 3px 0 var(--ink))}
+.card h1{font-family:'Jua';font-weight:400;font-size:28px;line-height:1.2;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.card .tg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.card .tg span{font-size:12.5px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
+.card .lv{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px 18px}
+.rankbadge{display:grid;place-items:center;width:72px;height:72px;border:var(--bd);border-radius:20px;font-family:'Jua';font-size:40px;color:#fff;box-shadow:0 4px 0 var(--ink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.lvl{font-family:'Jua';font-size:15px}
+.lvl b{font-size:26px;font-weight:400}
+.exp{height:16px;border:var(--bd);border-radius:99px;background:var(--cream);overflow:hidden;margin-top:6px}
+.exp i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--yellow) 0 10px,var(--yellow-d) 10px 20px);transition:width 1s ease}
+.card .desc{padding:0 18px 16px;font-size:14.5px}
+.card .gm{margin:0 18px 18px;background:var(--cream);border:2px dashed var(--ink);border-radius:14px;padding:10px 12px;font-size:14px}
+
+.alert{margin-top:16px;border:var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+.alert b{display:block;font-family:'Jua';font-weight:400;font-size:18px}
+.alert p{font-size:14px;margin-top:2px}
+.alert.must{background:#FFD9D9;animation:shake .5s ease 1}
+.alert.rec{background:var(--yellow-l)}
+.alert.ok{background:var(--mint-l)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+.stats{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:96px 1fr 40px;gap:8px;align-items:center;font-size:14px}
+.st .nm{font-family:'Jua'}
+.st .bar{height:18px;border:var(--bd);border-radius:8px;background:var(--cream);overflow:hidden;display:flex}
+.st .bar i{display:block;height:100%;width:0;transition:width .8s ease}
+.st .v{font-family:'Jua';text-align:right}
+.st.skip{opacity:.45}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sw div{border:var(--bd);border-radius:14px;padding:10px 12px;text-align:center}
+.sw .s{background:var(--mint-l)} .sw .w{background:var(--pink-l)}
+.sw small{display:block;font-family:'Jua';font-size:13px;color:var(--sub)}
+.sw b{font-family:'Jua';font-weight:400;font-size:17px}
+
+.hints{display:grid;gap:10px}
+.hint{display:grid;grid-template-columns:30px 1fr;gap:8px;background:var(--paper);border:var(--bd);border-radius:14px;padding:12px;font-size:14.5px}
+.hint i{font-style:normal;font-size:20px}
+.hint em{display:block;font-style:normal;font-family:'Jua';font-size:13px;color:var(--pink-d);margin-top:2px}
+
+.quests{display:grid;gap:10px}
+.qst{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--paper);border:var(--bd);border-radius:14px;padding:12px}
+.qst .n{font-family:'Jua';font-size:13px;background:var(--ink);color:#fff;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.qst b{display:block;font-family:'Jua';font-weight:400;font-size:14px;color:var(--pink-d)}
+.qst span{font-size:14.5px}
+
+.mentors{display:grid;gap:10px}
+.mt{position:relative;display:grid;grid-template-columns:52px 1fr;gap:12px;background:var(--paper);border:var(--bd);border-radius:16px;padding:12px;box-shadow:0 4px 0 var(--ink)}
+.mt.first{background:var(--yellow-l)}
+.mt{grid-template-columns:58px 1fr!important}
+.mt .ord{position:absolute;top:-12px;right:12px;font-family:'Jua';font-size:13px;background:var(--pink);color:#fff;border:var(--bd);border-radius:99px;padding:1px 10px}
+.mt .who{font-family:'Jua';font-size:15px}
+.mt h3{font-size:15px;line-height:1.4;margin-top:1px}
+.mt .sub{font-size:13px;color:var(--sub)}
+.mt .why{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.mt .why span{font-size:12px;background:var(--lav-l);border:2px solid var(--ink);border-radius:8px;padding:0 7px}
+.qa2{margin-top:12px;font-size:14px;background:var(--paper);border:2px dashed var(--ink);border-radius:12px;padding:10px 12px}
+
+.items{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{position:relative;background:var(--paper);border:var(--bd);border-radius:14px;padding:12px 10px 10px;font-size:13.5px;line-height:1.4;text-align:center}
+.item i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.item.rare{background:linear-gradient(160deg,#FFF6D6,#FFE1EA)}
+.item.rare::after{content:'RARE';position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-family:'Jua';font-size:11px;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;padding:0 6px}
+.item.last{grid-column:1/-1}
+.bonus{margin-top:12px;text-align:center;font-family:'Jua';color:var(--pink-d)}
+
+.ticket{margin-top:40px;background:var(--pink);border:var(--bd);border-radius:24px;box-shadow:0 6px 0 var(--ink);overflow:hidden}
+.ticket .top{padding:20px 18px 16px;color:#fff;text-align:center}
+.ticket .top h2{font-family:'Jua';font-weight:400;font-size:26px;line-height:1.25;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.ticket .lt2{font-family:'Jua';font-size:18px;margin-top:4px;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.ticket .top p{font-size:14.5px;margin-top:6px}
+.ticket .top .when{display:inline-block;margin-top:10px;font-family:'Jua';background:var(--paper);color:var(--ink);border:var(--bd);border-radius:10px;padding:3px 10px}
+.ticket .cut{position:relative;height:0;border-top:3px dashed var(--ink)}
+.ticket .cut::before,.ticket .cut::after{content:'';position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:#FFF4E6;border:var(--bd)}
+.ticket .cut::before{left:-16px}.ticket .cut::after{right:-16px}
+.ticket .bot{background:var(--cream);padding:18px}
+.stp{display:flex;align-items:center;gap:8px;font-family:'Jua';font-size:15px;margin:4px 0 10px}
+.stp span{display:grid;place-items:center;width:26px;height:26px;background:var(--ink);color:#fff;border-radius:8px;font-size:14px}
+.stp+.btn+.stp{margin-top:20px}
+.tip2{text-align:center;font-size:13.5px;color:var(--sub);margin-top:10px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.note{font-size:12px;color:var(--sub);text-align:center;margin-top:18px}
+
+.h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.h i{font-style:normal;font-size:22px}
+.h h2{font-family:'Jua';font-weight:400;font-size:21px}
+.h span{margin-left:auto;font-size:12.5px;color:var(--sub)}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:all .3s;pointer-events:none;z-index:60;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:20px 0 28px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="clouds" aria-hidden="true">
+  <div class="cloud" style="top:60px;width:90px;height:26px;animation-duration:48s;animation-delay:-10s"></div>
+  <div class="cloud" style="top:170px;width:130px;height:34px;animation-duration:70s;animation-delay:-40s"></div>
+  <div class="cloud" style="top:330px;width:70px;height:20px;animation-duration:55s;animation-delay:-25s"></div>
+</div>
+
+<div class="wrap">
+  <header class="hud">
+    <span class="chip">💄 <b>화장품 창업 퀘스트</b></span>
+    <span class="chip d" id="ddayChip"></span>
+  </header>
+
+  <main>
+  <!-- 타이틀 -->
+  <section id="intro">
+    <div class="title">
+      <div class="mochi"><div class="leaf"></div><div class="body"></div><i class="e l"></i><i class="e r"></i><i class="c l"></i><i class="c r"></i><i class="m"></i></div>
+      <div class="shadow"></div>
+      <h1 class="logo" style="margin-top:14px">화장품 창업<br><span>퀘스트</span></h1>
+      <div class="subt">STAGE 10개 · 약 2분</div>
+      <p class="desc">내 상황에 맞는 답을 골라 스테이지를 깨면, 나의 창업 캐릭터와 준비도 레벨이 공개돼요!</p>
+      <button class="btn press" id="start" type="button">▶ 게임 시작</button>
+      <div class="blink">PRESS START</div>
+      <a class="btn yellow" id="ctaIntro" href="#" target="_blank" rel="noopener" style="margin-top:16px">🎟️ 무료 특강 바로 신청하기</a>
+      <p class="introk">신청 후 <a id="kakaoIntro" href="#" target="_blank" rel="noopener">카카오톡 안내방</a>에 꼭 입장해 주세요!</p>
+    </div>
+
+    <div class="sec panel event">
+      <span class="ptitle">🎉 이벤트 공지</span>
+      <div class="when" id="evWhen"></div>
+      <div class="meta" id="evMeta"></div>
+      <div class="npcs" id="npcs"></div>
+      <div class="qa">🙋 무제한 Q&A · 내 제품, 내 견적서를 들고 와서 끝까지 물어보세요</div>
+    </div>
+
+    <div class="sec panel">
+      <span class="ptitle">🧙 창업 클래스 4종</span>
+      <div class="classes" id="classes"></div>
+    </div>
+
+    <div class="sec panel">
+      <span class="ptitle">🏅 랭크 기준</span>
+      <div class="ranks" id="ranks"></div>
+    </div>
+  </section>
+
+  <!-- 스테이지 -->
+  <section id="quiz" class="hidden">
+    <div class="map"><div class="path" id="path"></div><div class="walker" id="walker"><div class="mochi sm"><div class="leaf"></div><div class="body"></div><i class="e l"></i><i class="e r"></i></div></div></div>
+    <div class="stage"><div class="no" id="stageNo"></div><span class="chip" id="stageTag"></span></div>
+    <div id="qbox"></div>
+    <div class="qnav">
+      <button class="btn white sm back" id="qback" type="button">◀ 이전</button>
+      <button class="btn sm" id="qnext" type="button">다음 ▶</button>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="res" class="hidden">
+    <div class="clear"><div class="logo">STAGE CLEAR!</div></div>
+
+    <div class="card">
+      <div class="head">
+        <div class="cls-ic" id="tIc"></div>
+        <h1 id="tName"></h1>
+        <div class="tg" id="tChips"></div>
+      </div>
+      <div class="lv">
+        <div class="rankbadge" id="rankBadge"></div>
+        <div>
+          <div class="lvl">준비도 <b id="score">0</b> / 100 · <span id="lvText"></span></div>
+          <div class="exp"><i id="expBar"></i></div>
+          <div style="font-family:'Jua';font-size:14px;margin-top:4px" id="rankName"></div>
+        </div>
+      </div>
+      <p class="desc" id="tDesc"></p>
+      <div class="gm" id="gmsg"></div>
+    </div>
+    <div class="alert" id="banner"></div>
+
+    <div class="sec panel">
+      <span class="ptitle">📊 내 스탯</span>
+      <div class="stats" id="bars"></div>
+      <div class="sw" id="sw"></div>
+    </div>
+
+    <div class="sec">
+      <div class="h"><i>💡</i><h2>공략 힌트</h2><span>내 답 기준</span></div>
+      <div class="hints" id="tips"></div>
+    </div>
+
+    <div class="sec">
+      <div class="h"><i>🗺️</i><h2 id="roadTitle">메인 퀘스트</h2></div>
+      <div class="quests" id="road"></div>
+    </div>
+
+    <div class="sec">
+      <div class="h"><i>🧑‍🏫</i><h2>먼저 만날 멘토</h2><span>특강 세션 순서</span></div>
+      <div class="mentors" id="parts"></div>
+      <div class="qa2" id="qa"></div>
+    </div>
+
+    <div class="sec panel">
+      <span class="ptitle">🎁 참석 보상 아이템</span>
+      <div class="items" id="gifts"></div>
+      <div class="bonus" id="bonus"></div>
+    </div>
+
+    <div class="ticket">
+      <div class="top">
+        <h2>🎟️ 무료 특강 입장권</h2>
+        <div class="lt2" id="lecName"></div>
+        <p id="ctaMsg"></p>
+        <div class="when" id="lecWhen"></div>
+      </div>
+      <div class="cut"></div>
+      <div class="bot">
+        <div class="stp"><span>1</span>신청서 작성하기</div>
+        <a class="btn" id="ctaLecture" href="#" target="_blank" rel="noopener">입장권 받기 (무료 신청) ▶</a>
+        <div class="stp"><span>2</span>신청 후 꼭 안내방 입장하기</div>
+        <a class="btn kakao" id="kakao" href="#" target="_blank" rel="noopener">💬 카카오톡 안내방 입장</a>
+        <p class="tip2">Zoom 링크와 무료 자료가 안내방으로 나가요!</p>
+        <div class="tools">
+          <button class="btn white sm" id="share" type="button">🔗 결과 자랑</button>
+          <button class="btn white sm" id="again" type="button">↻ 다시 하기</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">이 결과는 답한 내용을 바탕으로 한 참고용이에요. 실제 준비 상황과 다를 수 있어요.</p>
+  </section>
+  </main>
+</div>
+<footer id="foot"></footer>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   ✏️ 여기만 바꾸면 돼요 (설정)
+   ============================================================ */
+var CONFIG={
+  brand:'',                             /* 비워 두면 특강 이름만 나와요 */
+  mustScore:60,                         /* 준비도가 이 점수 미만이면 '특강 필수' */
+  lecture:{
+    title:'화장품 비즈니스의 모든것',
+    date:'2026-12-15T19:00:00+09:00',
+    when:'12/15(화) 저녁 7시',
+    meta:'Zoom · 참가비 0원 · 현직 대표 3명',
+    sessions:{
+      kim: {who:'김혜진 대표',av:'김',c:'#FFE1EA',title:'화장품 브랜드 기획·제조·견적 초보 필수 내용',sub:'똑바로 견적받고 3천만원 아끼기'},
+      sung:{who:'성기환 대표',av:'성',c:'#DDF6EE',title:'화장품 수출·틱톡샵 입점',sub:'해외 수출로 1억원 더 벌기'},
+      lim: {who:'임충빈 대표',av:'임',c:'#EEE6FF',title:'AI로 복잡한 화장품 업무 줄이기 (시연+실습)',sub:'인건비 1천만원 아끼기'}
+    },
+    areaSession:{start:'kim',product:'kim',law:'kim',sales:'sung',export:'sung',ops:'lim'},
+    gifts:[
+      {ic:'📜',t:'2027 정부지원사업·정책자금 신청 가이드',tags:['budgetLow','explore','start']},
+      {ic:'📝',t:'AI로 사업계획서 초안 만드는 실전 가이드',tags:['explore','full','start']},
+      {ic:'🤖',t:'화장품 브랜드 AI 실무 프롬프트북',tags:['side','run','ops']},
+      {ic:'🧾',t:'창업 전에 결정하는 세금 방향 가이드',tags:['full','side','explore']},
+      {ic:'💼',t:'초기 기업 투자유치와 IR 작성 가이드',tags:['full','budgetHigh']},
+      {ic:'🚢',t:'인코텀즈 실무 강의 녹화본 + PPT',tags:['export']},
+      {ic:'📈',t:'설문 참여 시 마케팅 전략서 · 입점 제안서',tags:['sales','run']}
+    ],
+    bonus:'🎉 끝까지 들으면 히든 보상이 하나 더! (특강에서 공개)'
+  },
+  ctaLinks:{A:'https://forms.gle/BHgpCVVh6d9qiJXQA',B:'https://forms.gle/BHgpCVVh6d9qiJXQA',C:'https://forms.gle/BHgpCVVh6d9qiJXQA'},
+  kakaoRoom:'https://open.kakao.com/o/gLdNDtZi',
+  submitUrl:''
+};
+
+var CTA_KEY=(new URLSearchParams(location.search).get('cta')||'A').toUpperCase();
+if(!CONFIG.ctaLinks[CTA_KEY]) CTA_KEY='A';
+function $(id){return document.getElementById(id);}
+var L=CONFIG.lecture;
+
+/* 강사 캐릭터(말랑이 + 주제 소품) */
+function charSVG(k){
+  var c={kim:['#FFD6E2','#FF8FB1'],sung:['#CFF3E6','#4FB497'],lim:['#E3D8FF','#9C83F0']}[k],ink='#3B2A4A',s='';
+  var face='<path d="M8 40C8 22 18 13 30 13C42 13 52 22 52 40C52 50 44 55 30 55C16 55 8 50 8 40Z" fill="'+c[0]+'" stroke="'+ink+'" stroke-width="3"/>'+
+    '<ellipse cx="22" cy="23" rx="5" ry="3" fill="#fff" opacity=".7"/>'+
+    '<circle cx="23" cy="35" r="2.7" fill="'+ink+'"/><circle cx="37" cy="35" r="2.7" fill="'+ink+'"/>'+
+    '<circle cx="24" cy="34" r=".9" fill="#fff"/><circle cx="38" cy="34" r=".9" fill="#fff"/>'+
+    '<ellipse cx="17.5" cy="41" rx="3.5" ry="2" fill="#FF8FB1" opacity=".75"/><ellipse cx="42.5" cy="41" rx="3.5" ry="2" fill="#FF8FB1" opacity=".75"/>'+
+    '<path d="M27 41Q30 44.5 33 41" fill="none" stroke="'+ink+'" stroke-width="2.4" stroke-linecap="round"/>';
+  if(k==='kim'){ /* 브랜드·제조: 화장품 병 + 리본 */
+    s='<path d="M22 13L17 8L17 17Z M38 13L43 8L43 17Z" fill="'+c[1]+'" stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="13" r="3.4" fill="'+c[1]+'" stroke="'+ink+'" stroke-width="2.4"/>'+
+      '<rect x="45" y="37" width="11" height="16" rx="3.5" fill="#fff" stroke="'+ink+'" stroke-width="2.4"/><rect x="46.5" y="43" width="8" height="5" rx="1.5" fill="'+c[1]+'"/><rect x="47.5" y="31.5" width="6" height="6" rx="1.5" fill="'+ink+'"/>';
+  } else if(k==='sung'){ /* 수출: 지구본 + 비행기 */
+    s='<circle cx="47" cy="17" r="9" fill="#9FD7FF" stroke="'+ink+'" stroke-width="2.4"/><ellipse cx="47" cy="17" rx="4" ry="9" fill="none" stroke="'+ink+'" stroke-width="1.8"/><path d="M38 17H56" stroke="'+ink+'" stroke-width="1.8"/>'+
+      '<path d="M4 16L16 12L13 16L16 20Z" fill="#fff" stroke="'+ink+'" stroke-width="2" stroke-linejoin="round"/>';
+  } else { /* AI: 안테나 + 안경 */
+    s='<path d="M30 13V4" stroke="'+ink+'" stroke-width="2.6"/><circle cx="30" cy="4" r="3.6" fill="#FFD45C" stroke="'+ink+'" stroke-width="2.4"/>'+
+      '<circle cx="23" cy="35" r="6" fill="none" stroke="'+ink+'" stroke-width="2.2"/><circle cx="37" cy="35" r="6" fill="none" stroke="'+ink+'" stroke-width="2.2"/><path d="M29 35H31" stroke="'+ink+'" stroke-width="2.2"/>'+
+      '<rect x="46" y="40" width="10" height="10" rx="2.5" fill="'+c[1]+'" stroke="'+ink+'" stroke-width="2.2"/><path d="M49 45H53" stroke="#fff" stroke-width="2"/>';
+  }
+  return '<svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true">'+(k==='kim'?face+s:s+face)+'</svg>';
+}
+$('ctaLecture').href=CONFIG.ctaLinks[CTA_KEY];
+$('kakao').href=CONFIG.kakaoRoom;
+$('ctaIntro').href=CONFIG.ctaLinks[CTA_KEY]; $('kakaoIntro').href=CONFIG.kakaoRoom;
+$('foot').textContent=(CONFIG.brand?CONFIG.brand+' · ':'')+L.title;
+$('evWhen').innerHTML='<small style="font-size:14px;color:var(--pink-d)">무료 특강</small><br>「'+L.title+'」<br><span style="font-size:19px">'+L.when+'</span>';
+$('lecName').textContent='「'+L.title+'」';
+$('evMeta').textContent=L.meta;
+$('lecWhen').textContent='📅 '+L.when+' · Zoom · 0원';
+$('npcs').innerHTML=['kim','sung','lim'].map(function(k){var x=L.sessions[k];return '<div class="npc"><span class="av" style="background:'+x.c+'">'+charSVG(k)+'</span><div><b>'+x.who+'</b><p>'+x.title+'</p></div></div>';}).join('');
+(function(){
+  var d=new Date(L.date),now=new Date(),txt='';
+  var day=function(t){var k=new Date(t.toLocaleString('en-US',{timeZone:'Asia/Seoul'}));return Date.UTC(k.getFullYear(),k.getMonth(),k.getDate());};
+  var diff=Math.round((day(d)-day(now))/86400000);
+  if(now<d) txt=diff===0?'⏰ 오늘 특강':'⏰ 특강 D-'+diff;
+  if(txt) $('ddayChip').innerHTML='<b>'+txt+'</b>'; else $('ddayChip').style.display='none';
+})();
+
+/* 창업 클래스 */
+var TYPES=[
+ {id:'side',ic:'🌙',name:'퇴근 후 브랜드 빌더',short:'직장 병행',desc:'회사를 다니며 시간을 쪼개 쓰는 병행형 클래스. 시간을 아껴 주는 장비(자동화)가 핵심이에요.',
+  road:['1개월차|퇴근 후 1시간씩 콘셉트·타깃·첫 제품 1개 정하기','2개월차|주말에 OEM 3곳 비교하고 샘플 받기, 상표 출원','3개월차|AI로 상세페이지·SNS를 돌리며 소량 테스트 판매']},
+ {id:'full',ic:'🚀',name:'올인 런처',short:'전업 준비',desc:'전업으로 속도를 낼 수 있는 돌격형 클래스. 빠른 만큼 순서를 틀리면 비용이 커요.',
+  road:['1~2주|사업자·통신판매·책임판매업 방향 확정','1~2개월|OEM 계약, 패키지·라벨을 법 기준으로 점검','3개월|런칭하고 첫 고객 100명 모으기']},
+ {id:'run',ic:'🏪',name:'현역 운영자',short:'이미 운영 중',desc:'이미 필드에서 뛰고 있는 베테랑 클래스. 이제는 효율과 확장이 다음 레벨의 열쇠예요.',
+  road:['이번 주|매주 반복하는 일 목록 만들기','이번 달|CS·상세페이지·SNS를 AI 초안 + 사람 확인 흐름으로 바꾸기','다음 달|신고 일정 정리하고 새 채널·수출 검토']},
+ {id:'explore',ic:'🧭',name:'탐색형 예비 창업자',short:'아직 고민 중',desc:'병행과 전업 사이에서 길을 찾는 탐험가 클래스. 작게 시험해 보고 정하는 게 좋아요.',
+  road:['이번 주|쓸 수 있는 시간과 예산으로 병행·전업 기준 정하기','이번 달|작은 테스트(샘플·사전 신청)로 시장 반응 보기','다음 달|결과를 보고 본격 시작 여부 결정']}
+];
+var AREAS={product:'제품·성분',sales:'판매·마케팅',law:'등록·법규',export:'수출',resource:'시간·자금'};
+var AIC={product:'🧪',sales:'📣',law:'📋',export:'🌏',resource:'⏳'};
+var ACOL={product:'#FF8FB1',sales:'#FFD45C',law:'#C9B6FF',export:'#9FD7FF',resource:'#7FD8BE'};
+
+/* 문항 */
+var Q=[
+ {id:'type',tag:'상황',q:'지금 나는 어떤 상황인가요?',s:'가장 가까운 걸 골라 주세요.',
+  o:[['회사를 다니면서 병행하려고 해요'],['전업으로 뛰어들려고 해요'],['이미 화장품 사업을 하고 있어요'],['아직 정하지 못했어요']]},
+ {id:'goal',tag:'목표',q:'지금 가장 준비하고 싶은 건요?',s:'',
+  o:[['첫 화장품 창업'],['내 브랜드 런칭'],['해외 수출'],['지금 사업을 덜 힘들게 운영하기']]},
+ {id:'commerce',tag:'판매',q:'온라인 판매(커머스) 경험은요?',s:'',
+  o:[['해 본 적 없어요',0],['스마트스토어 등에서 조금 팔아 봤어요',1],['꾸준히 운영하고 있어요',2],['커머스 회사에서 실무를 해 봤어요',3]]},
+ {id:'sns',tag:'판매',q:'SNS·콘텐츠 운영은요?',s:'',
+  o:[['거의 안 해요',0],['개인 계정 정도 해요',1],['팔로워가 꽤 있어요 (1천 명 이상)',2],['브랜드 계정을 운영해 봤어요',3]]},
+ {id:'ingredient',tag:'제품',q:'화장품 성분·제품에 대해서는요?',s:'',
+  o:[['잘 몰라요',0],['소비자로서 관심이 많아요',1],['성분표를 읽고 비교할 수 있어요',2],['관련 전공이거나 업계에서 일했어요',3]]},
+ {id:'law',tag:'법규',q:'화장품 등록·법규(책임판매업, 광고 규정 등)는요?',s:'',
+  o:[['처음 들어 봐요',0],['들어는 봤지만 잘 몰라요',1],['대략 알고 있어요',2],['직접 등록·신고해 봤어요',3]]},
+ {id:'export',tag:'수출',q:'수출 경험은요?',s:'화장품이 아니어도 괜찮아요.',
+  o:[['없어요',0],['관심만 있어요',1],['샘플·소량 수출을 해 봤어요',2],['수출을 꾸준히 해 봤어요',3]]},
+ {id:'time',tag:'체력',q:'사업에 쓸 수 있는 시간은요?',s:'',
+  o:[['하루 1시간도 어려워요',0],['하루 1~2시간',1],['하루 3~5시간',2],['하루 종일 쓸 수 있어요',3]]},
+ {id:'budget',tag:'자금',q:'처음 쓸 수 있는 예산은요?',s:'대략이면 충분해요.',
+  o:[['500만원 미만',0],['500만~2천만원',1],['2천만~5천만원',2],['5천만원 이상',3]]},
+ {id:'worry',tag:'보스',q:'마지막! 가장 걱정되는 건 뭔가요?',s:'하나만 고르면 바로 결과가 나와요.',
+  o:[['뭐부터 해야 할지 모르겠어요','start'],['OEM·제품 개발','product'],['판매·마케팅','sales'],['등록·법규','law'],['수출','export'],['시간·업무량','ops']]}
+];
+
+var GRADES=[
+ {g:'S',min:90,name:'전설의 창업가',c:'#FFB800',msg:'거의 만렙이에요! 특강에서는 고급 노하우만 쏙쏙 챙기세요.',lv:'선택'},
+ {g:'A',min:75,name:'바로 출발형',c:'#4FB497',msg:'준비가 잘 돼 있어요. 약한 스탯만 채우면 바로 출발할 수 있어요.',lv:'선택'},
+ {g:'B',min:60,name:'조금만 다지면 출발형',c:'#6BB8EE',msg:'기본기는 갖췄어요. 비어 있는 스탯을 먼저 채우고 시작하세요.',lv:'권장'},
+ {g:'C',min:40,name:'보완 필요형',c:'#FF8FB1',msg:'의지는 충분한데 비어 있는 스탯이 커요. 순서부터 잡고 가야 해요.',lv:'필수'},
+ {g:'D',min:0, name:'튜토리얼부터 차근차근형',c:'#FF6B6B',msg:'지금 바로 필드에 나가면 시행착오가 커요. 튜토리얼부터 하고 가요.',lv:'필수'}
+];
+function gradeOf(s){ for(var i=0;i<GRADES.length;i++) if(s>=GRADES[i].min) return GRADES[i]; }
+
+$('classes').innerHTML=TYPES.map(function(t){return '<div class="cls"><i>'+t.ic+'</i><b>'+t.name+'</b><span>'+t.short+'</span></div>';}).join('');
+$('ranks').innerHTML=GRADES.map(function(g,i){
+  var range=i===0?g.min+'점 이상':g.min+'~'+(GRADES[i-1].min-1)+'점';
+  var lv=g.min<CONFIG.mustScore?'<span class="t must">특강 필수!</span>':'<span class="t">특강 '+g.lv+'</span>';
+  return '<div class="rk"><b style="background:'+g.c+';color:#fff">'+g.g+'</b><div>'+g.name+'<br><small>'+range+'</small></div>'+lv+'</div>';
+}).join('');
+
+/* 스테이지 진행 */
+var A={},qi=0,KEYS='ABCDEF';
+$('path').innerHTML=Q.map(function(_,i){return '<i class="tile'+(i===Q.length-1?' boss':'')+'"></i>';}).join('');
+function moveWalker(){
+  var tiles=$('path').children,t=tiles[qi],map=$('path').getBoundingClientRect(),r=t.getBoundingClientRect();
+  $('walker').style.left=(r.left-map.left+r.width/2+4)+'px';
+  [].forEach.call(tiles,function(el,i){el.classList.toggle('done',i<qi);el.classList.toggle('cur',i===qi);});
+}
+function drawQ(){
+  var q=Q[qi],sel=A[q.id]!=null?A[q.id]:(q.multi?[]:null);
+  $('stageNo').innerHTML=(qi===Q.length-1?'BOSS STAGE':'STAGE '+(qi+1))+' <small>/ '+Q.length+'</small>';
+  $('stageTag').innerHTML='<b>'+q.tag+'</b>'+(q.multi?' · 여러 개':'');
+  $('qbox').innerHTML='<div class="bubble fade"><h2>'+q.q+'</h2>'+(q.s?'<p>'+q.s+'</p>':'')+'</div><div class="opts fade">'+
+    q.o.map(function(o,i){var on=q.multi?sel.indexOf(i)>=0:sel===i;return '<button type="button" class="opt'+(on?' on':'')+'" data-i="'+i+'"><span class="k">'+KEYS[i]+'</span><span>'+o[0]+'</span></button>';}).join('')+'</div>';
+  $('qback').style.visibility=qi?'visible':'hidden';
+  $('qnext').textContent='다음 ▶';
+  $('qnext').style.visibility=qi===Q.length-1?'hidden':'visible';
+  $('qnext').disabled=q.multi?!sel.length:sel===null;
+  requestAnimationFrame(moveWalker);
+  [].forEach.call($('qbox').querySelectorAll('.opt'),function(b){
+    b.onclick=function(){var i=+b.dataset.i;
+      var p=document.createElement('span'); p.className='pop'; p.textContent='+10 EXP'; b.appendChild(p);
+      if(q.multi){ var s=A[q.id]||[],x=s.indexOf(i); if(x>=0)s.splice(x,1); else s.push(i); A[q.id]=s; b.classList.toggle('on',x<0); $('qnext').disabled=!s.length; }
+      else { A[q.id]=i; b.classList.add('on'); setTimeout(next,380); }
+    };
+  });
+}
+function next(){ var q=Q[qi],s=A[q.id]; if(q.multi?!(s&&s.length):s==null) return; if(qi<Q.length-1){qi++;drawQ();scrollTo(0,0);} else showRes(); }
+$('qnext').onclick=next;
+$('qback').onclick=function(){ if(qi>0){qi--;drawQ();} };
+$('start').onclick=function(){ $('intro').classList.add('hidden'); $('quiz').classList.remove('hidden'); A={}; qi=0; drawQ(); scrollTo(0,0); };
+addEventListener('resize',function(){ if(!$('quiz').classList.contains('hidden')) moveWalker(); });
+
+/* 결과 */
+function pt(id){ var q=Q.filter(function(x){return x.id===id;})[0]; return q.o[A[id]][1]; }
+var LAST={};
+function showRes(){
+  var T=TYPES[A.type], goalExport=A.goal===2;
+  var S={
+    product:pt('ingredient')/3*100,
+    sales:(pt('commerce')+pt('sns'))/6*100,
+    law:pt('law')/3*100,
+    export:pt('export')/3*100,
+    resource:(pt('time')+pt('budget'))/6*100
+  };
+  var keys=['product','sales','law','resource'].concat(goalExport?['export']:[]);
+  var score=Math.round(keys.reduce(function(s,k){return s+S[k];},0)/keys.length);
+  var G=gradeOf(score); LAST={score:score,grade:G.g,type:T.name};
+  var sorted=keys.slice().sort(function(a,b){return S[b]-S[a];});
+  var best=sorted[0],worst=sorted[sorted.length-1];
+  if(!goalExport && S.export>=67 && S.export>S[best]) best='export';
+
+  $('tIc').textContent=T.ic; $('tName').textContent=T.name; $('tDesc').textContent=T.desc;
+  $('tChips').innerHTML=[T.short,['첫 창업','브랜드 런칭','수출 준비','운영 효율'][A.goal],'주력 · '+AREAS[best]].map(function(c){return '<span>'+c+'</span>';}).join('');
+  $('rankBadge').textContent=G.g; $('rankBadge').style.background=G.c;
+  $('rankName').textContent=G.g+'랭크 · '+G.name;
+  $('lvText').textContent='Lv.'+Math.max(1,Math.round(score/10));
+  $('gmsg').textContent='💬 '+G.msg;
+  countUp($('score'),score);
+  setTimeout(function(){ $('expBar').style.width=score+'%'; },80);
+
+  var bn=$('banner');
+  if(score<CONFIG.mustScore){
+    bn.className='alert must';
+    bn.innerHTML='<b>⚠️ 경고! 준비도 '+CONFIG.mustScore+' 미만 · 특강 필수 퀘스트 발동</b><p>'+AREAS[worst]+' 스탯이 특히 낮아요. 이대로 필드에 나가면 돈과 시간을 두 번 쓰기 쉬워요. 특강에서 순서부터 잡고 가세요.</p>';
+    $('ctaMsg').innerHTML=T.name+' 클래스가 가장 많이 막히는 구간을<br>특강에서 순서대로 공략해 드려요.';
+  } else if(G.lv==='권장'){
+    bn.className='alert rec';
+    bn.innerHTML='<b>📢 특강 권장 · '+AREAS[worst]+' 스탯만 올리면 돼요</b><p>주력 스탯은 살리고, 약한 스탯은 특강에서 빠르게 채워 보세요.</p>';
+    $('ctaMsg').innerHTML='약한 스탯만 채우면<br>훨씬 빠르게 출발할 수 있어요.';
+  } else {
+    bn.className='alert ok';
+    bn.innerHTML='<b>✨ 준비 완료 · 특강은 고급 공략 위주로</b><p>바로 써먹는 실전 노하우와 업무 줄이는 법을 챙겨 가세요.</p>';
+    $('ctaMsg').innerHTML='준비는 충분해요.<br>특강에서 고급 공략을 챙겨 가세요.';
+  }
+
+  $('bars').innerHTML=['product','sales','law','resource','export'].map(function(k){
+    var p=Math.round(S[k]),skip=(k==='export'&&!goalExport);
+    return '<div class="st'+(skip?' skip':'')+'"><span class="nm">'+AIC[k]+' '+AREAS[k]+'</span><div class="bar"><i style="background:'+ACOL[k]+'" data-w="'+p+'"></i></div><span class="v">'+p+'</span></div>';
+  }).join('');
+  setTimeout(function(){ [].forEach.call($('bars').querySelectorAll('i'),function(i){i.style.width=i.dataset.w+'%';}); },100);
+  $('sw').innerHTML='<div class="s"><small>💪 주력 스킬</small><b>'+AREAS[best]+'</b></div><div class="w"><small>🩹 약점</small><b>'+AREAS[worst]+'</b></div>';
+
+  $('tips').innerHTML=tipsFor(T).slice(0,3).map(function(t){return '<div class="hint"><i>'+t[0]+'</i><div>'+t[1]+(t[2]?'<em>▶ '+t[2]+'</em>':'')+'</div></div>';}).join('');
+
+  $('roadTitle').textContent=T.name+' 메인 퀘스트';
+  $('road').innerHTML=T.road.map(function(r,i){var p=r.split('|');return '<div class="qst"><span class="n">Q'+(i+1)+'</span><div><b>'+p[0]+'</b><span>'+p[1]+'</span></div></div>';}).join('');
+
+  /* 멘토(세션) 순서 */
+  var WN={start:'뭐부터 할지',product:'OEM·제품 개발',sales:'판매·마케팅',law:'등록·법규',export:'수출',ops:'시간·업무량'};
+  var areaKey={product:'product',sales:'sales',law:'law',export:'export',resource:'ops'};
+  var SP={kim:0,sung:0,lim:0},WHY={kim:[],sung:[],lim:[]};
+  function bump(k,n,label){ var s=L.areaSession[k]; SP[s]+=n; if(WHY[s].indexOf(label)<0) WHY[s].push(label); }
+  var worryKeys=A.worry==null?[]:[Q[9].o[A.worry][1]];
+  worryKeys.forEach(function(k){ bump(k,3,'걱정: '+WN[k]); });
+  keys.forEach(function(k){ if(S[k]<50) bump(areaKey[k],2,'약한 스탯: '+AREAS[k]); });
+  if(T.id==='side'||T.id==='run') bump('ops',1,T.short+' 클래스');
+  if(T.id==='full'||T.id==='explore'||A.goal<=1) bump('product',1,['첫 창업','브랜드 런칭','수출 준비','운영 효율'][A.goal]);
+  if(A.goal===2) bump('export',1,'수출 준비');
+  if(A.goal===3) bump('ops',1,'운영 효율');
+  if(pt('export')>=2) bump('export',1,'수출 경험 살리기');
+  var order=['kim','sung','lim'].sort(function(a,b){return SP[b]-SP[a];});
+  $('parts').innerHTML=order.map(function(k,i){var x=L.sessions[k],w=WHY[k].length?WHY[k]:['함께 들으면 좋아요'];
+    return '<div class="mt'+(i===0?' first':'')+'"><span class="ord">'+(i===0?'★ 1순위':(i+1)+'순위')+'</span><span class="av" style="background:'+x.c+'">'+charSVG(k)+'</span><div><div class="who">'+x.who+'</div><h3>'+x.title+'</h3><div class="sub">'+x.sub+'</div><div class="why">'+w.map(function(t){return '<span>'+t+'</span>';}).join('')+'</div></div></div>';
+  }).join('');
+  $('qa').textContent=worryKeys.indexOf('product')>=0||T.id==='full'?'🙋 무제한 Q&A에서 지금 받은 견적서나 준비 중인 제품을 들고 와서 끝까지 물어보세요.':
+    '🙋 무제한 Q&A에서 제조·견적·브랜딩·판매·수출·AI까지, 질문이 없을 때까지 답해 드려요.';
+
+  /* 보상 아이템 */
+  var TW={}; function tw(k,n){ TW[k]=Math.max(TW[k]||0,n); }
+  tw(T.id,1); worryKeys.forEach(function(k){tw(k,3);});
+  tw(['start','brand','export','ops'][A.goal],3);
+  if(pt('export')>=2) tw('export',2);
+  if(pt('budget')===0) tw('budgetLow',2);
+  if(pt('budget')>=2) tw('budgetHigh',2);
+  if(S.sales<50) tw('sales',2);
+  var gl=L.gifts.map(function(g,i){return {ic:g.ic,t:g.t,i:i,n:g.tags.reduce(function(s,x){return s+(TW[x]||0);},0)};});
+  gl.sort(function(a,b){return b.n-a.n||a.i-b.i;});
+  gl.forEach(function(g,i){ g.hot=i<3&&g.n>0; });
+  $('gifts').innerHTML=gl.map(function(g,i){return '<div class="item'+(g.hot?' rare':'')+(i===gl.length-1&&gl.length%2?' last':'')+'"><i>'+g.ic+'</i>'+g.t+'</div>';}).join('');
+  $('bonus').textContent=L.bonus;
+
+  $('quiz').classList.add('hidden'); $('res').classList.remove('hidden'); scrollTo(0,0);
+  send(score,G,T);
+}
+
+/* 공략 힌트: [아이콘, 내용, 관련 멘토] */
+function tipsFor(T){
+  var c=pt('commerce'),sn=pt('sns'),ing=pt('ingredient'),lw=pt('law'),ex=pt('export'),tm=pt('time'),bd=pt('budget'),g=A.goal,out=[];
+  function add(cond,ic,t,s){ if(cond) out.push([ic,t,s||'']); }
+  add(T.id==='side'&&tm<=1,'⏰','하루 시간이 적은 병행형이에요. 반복 업무를 AI에 맡기는 구조를 먼저 만들어야 오래 갈 수 있어요.','임충빈 대표 세션');
+  add(T.id==='full'&&c<=1,'🛒','전업인데 판매 경험이 적어요. 큰 물량을 만들기 전에 작은 판매 테스트로 반응부터 확인하세요.','성기환 대표 세션');
+  add(T.id==='full'&&bd===0,'💸','전업인데 예산이 넉넉하지 않아요. 견적부터 제대로 받아 처음 비용을 줄이세요.','김혜진 대표 세션');
+  add(bd===0&&(T.id==='explore'||g===0),'📜','예산이 적다면 정부지원사업부터 확인하세요. 참석 보상으로 2027 지원사업 신청 가이드를 드려요.');
+  add(T.id==='run','🔥','이미 운영 중이라면 매년·매달 해야 하는 신고 일정과 반복 업무부터 정리하세요.','임충빈 대표 세션');
+  add(T.id==='explore','🧭','병행·전업을 고민 중이라면 쓸 수 있는 시간과 예산부터 숫자로 적어 보세요. 그게 기준이 돼요.');
+  add(ex>=2&&g!==2,'🌏','수출 경험이 큰 무기예요. 처음부터 수출할 수 있는 처방·라벨로 기획하면 나중에 두 번 일하지 않아요.','성기환 대표 세션');
+  add(g===2&&ex<=1,'🌏','수출이 처음이라면 나라 1곳만 정해서 그 나라 등록 절차부터 확인하세요.','성기환 대표 세션');
+  add(g===2&&ex>=2,'🌏','수출 경험이 있으니 화장품만의 차이(나라별 등록·성분 규제·라벨)만 채우면 돼요.','성기환 대표 세션');
+  add(ing>=2,'🧪','성분을 잘 아는 게 주력 스킬이에요. OEM과 처방을 직접 이야기할 수 있어 제품 차별화가 쉬워요.');
+  add(ing===0,'🧪','처방을 OEM에 다 맡기더라도, 내 제품의 핵심 성분 3가지는 직접 설명할 수 있어야 해요.','김혜진 대표 세션');
+  add(c>=2,'🛒','커머스 경험이 있어 판매 채널은 빠르게 세팅할 거예요. 화장품만의 광고 규정만 챙기면 돼요.');
+  add(lw<=1,'📋','등록·법규 스탯이 낮아요. 책임판매업과 광고 규정을 모르고 시작하면 런칭 후에 고치는 비용이 커요.','김혜진 대표 세션');
+  add(sn===0,'📱','SNS 경험이 거의 없다면 콘텐츠를 AI로 빠르게 만드는 방법부터 익히는 게 좋아요.','임충빈 대표 세션');
+  add(true,'✨','주력 스킬은 살리고, 약한 스탯 하나만 먼저 채워도 출발 속도가 크게 달라져요.');
+  return out;
+}
+
+function countUp(el,to){
+  var t0=null,d=1000;
+  function f(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/d); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+}
+
+function send(score,G,T){
+  if(!CONFIG.submitUrl) return;
+  var ansText={}; Q.forEach(function(q){ var a=A[q.id]; ansText[q.id]=q.multi?(a||[]).map(function(i){return q.o[i][0];}):q.o[a][0]; });
+  try{ fetch(CONFIG.submitUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    funnel:'cosmetics-quest',ctaVariant:CTA_KEY,type:T.name,score:score,grade:G.g,answers:ansText
+  })}).catch(function(){}); }catch(e){}
+}
+$('ctaLecture').addEventListener('click',function(){
+  if(!CONFIG.submitUrl) return;
+  try{ navigator.sendBeacon&&navigator.sendBeacon(CONFIG.submitUrl,JSON.stringify({funnel:'cosmetics-quest',event:'cta_click',ctaVariant:CTA_KEY,score:LAST.score,grade:LAST.grade,type:LAST.type})); }catch(e){}
+});
+
+$('again').onclick=function(){ A={}; qi=0; $('res').classList.add('hidden'); $('quiz').classList.remove('hidden'); drawQ(); scrollTo(0,0); };
+$('share').onclick=function(){
+  var url=location.origin+location.pathname,
+      text='화장품 창업 퀘스트 결과: 나는 "'+LAST.type+'" '+LAST.grade+'랭크! 너는 어떤 캐릭터야?';
+  if(navigator.share){ navigator.share({title:'화장품 창업 퀘스트',text:text,url:url}).catch(function(){}); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(text+' '+url).then(function(){toast('결과와 주소를 복사했어요. 친구에게 보내 보세요!');},function(){toast(url);}); else toast(url);
+};
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(function(){t.classList.remove('on');},2600); }
+</script>
+</body>
+</html>
